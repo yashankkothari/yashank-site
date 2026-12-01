@@ -6,62 +6,20 @@ export const projectsSectionConfig = {
   liveTooltip: "Open project",
   description: "Things I build to make the everyday more useful, or more fun.",
   allProjectsLabel: "All projects",
-  featuredActions: { savory: "Try Savory", pixopoly: "Visit Pixonomy" } as Record<string, string>,
+  featuredActions: { notesaid: "See how it grew", truehire: "See how it works" } as Record<string, string>,
   caseStudyLabel: "Case study",
   statusLabels: { building: "In development", new: "New", shipped: "Live" },
 };
 
 export const homeProjectsConfig = {
-  ids: ["savory", "pixopoly"],
+  ids: ["notesaid", "truehire"],
   previews: {
-    savory: { src: "/img/projects/savory-search.jpg", alt: "Savory finding saved posts with semantic search" },
-    pixopoly: { src: "/img/projects/pixopoly-og.jpg", alt: "Pixonomy's pixel-art game board and logo" },
+    notesaid: { src: "/img/projects/notesaid-home.jpg", alt: "NotesAid landing page with the Start Learning Now button" },
+    truehire: { src: "/img/projects/truehire-home.jpg", alt: "TrueHire: résumé, LinkedIn and GitHub in, Gemini credibility score out" },
   } as Record<string, { src: string; alt: string }>,
 };
 
 export const projectsConfig: Project[] = [
-  {
-    id: "savory",
-    title: "Savory — Searchable library for X bookmarks",
-    description:
-      "A free browser extension that turns your X bookmarks into an organized, searchable library, live on the Chrome Web Store.",
-    content:
-      "## Problem\nX is where you find great ideas, and its bookmarks are where they disappear: one endless list with no search, no folders and no way to remember why you saved something.\n\n## What it does\n- **Save with context:** hit bookmark on any post and a small panel appears right on x.com to add tags, pick a folder and jot a note.\n- **Search by meaning:** find the post you're thinking of even when it uses different words, plus instant full-text search across posts, links, authors, tags and notes.\n- **Folders, tags and notes:** colour-coded folders, automatic topic tags, and a searchable note on every bookmark.\n- **Media gallery:** every saved image, video and GIF on one wall, with a full-screen viewer and original-quality downloads.\n- **Live sync:** imports your whole bookmark history on its own, then picks up new bookmarks within seconds, including ones saved on your phone.\n- **Private by design:** no account, no servers, no tracking. Everything stays in your browser, and you can export it any time.\n\n## Status\nLive and free on the Chrome Web Store, working in Chrome, Edge, Brave and Arc. A Pro plan with AI summaries, Q&A over your bookmarks and sync is on the way.",
-    image: "/img/projects/savory-promo.jpg",
-    imageAlt: "Savory: organize everything you save on X",
-    liveUrl: "https://getsavory.xyz",
-    tags: ["Chrome Extension", "TypeScript", "Semantic Search", "React"],
-    metrics: [
-      { icon: "chart", label: "Live on Chrome Web Store" },
-      { icon: "users", label: "100% private, on device" },
-    ],
-    year: 2026,
-    status: "shipped",
-    category: "Browser extension",
-    order: 1,
-    enabled: true,
-  },
-  {
-    id: "pixopoly",
-    title: "Pixonomy — Pixel-art property trading game",
-    description:
-      "My pixel-art property trading game. Buy the world, bankrupt your friends. Coming soon to Steam.",
-    content:
-      "## The idea\nRoll. Buy. Build. Repeat. Pixonomy keeps the buy-the-world fantasy of classic property games and fixes the parts that make people quit halfway: one runaway leader, long dead turns and trades nobody trusts.\n\n## Features\n- **Real cities, drawn in pixels:** Paris, Tokyo, Rio, Istanbul, Cairo, Toronto, Mumbai and more.\n- **Play with friends:** 2 to 6 players online, on a local network or on one couch, with CPU opponents to fill seats.\n- **Dice, deals and a little betrayal:** auctions, and trades that can carry promises like rent-free visits and IOUs.\n- **Twists:** ability cards, Chaos Mode, secret missions, 2v2 teams and underdog rules that keep everyone in the game.\n\n## Status\nIn development and coming soon to Steam.",
-    image: "/img/projects/pixopoly-og.jpg",
-    imageAlt: "Pixonomy logo over the game board mid-game",
-    liveUrl: "https://playpixopoly.com",
-    tags: ["Godot", "GDScript", "Pixel Art", "Multiplayer", "Game"],
-    metrics: [
-      { icon: "users", label: "2 to 6 players" },
-      { icon: "chart", label: "Online, LAN, or one couch" },
-    ],
-    year: 2026,
-    status: "building",
-    category: "Game",
-    order: 2,
-    enabled: true,
-  },
   {
     id: "notesaid",
     title: "NotesAid — Open-source study companion",
@@ -80,7 +38,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Open source",
-    order: 3,
+    order: 1,
     enabled: true,
   },
   {
@@ -101,7 +59,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Security",
-    order: 4,
+    order: 2,
     enabled: true,
   },
   {
@@ -122,7 +80,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Applied ML",
-    order: 5,
+    order: 3,
     enabled: true,
   },
   {
@@ -143,7 +101,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Applied ML",
-    order: 6,
+    order: 4,
     enabled: true,
   },
   {
@@ -166,7 +124,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Accessibility",
-    order: 7,
+    order: 5,
     enabled: true,
   },
 ];

@@ -20,7 +20,7 @@ export const aboutItems: AboutItem[] = [
     id: "build",
     lead: "Outside work I build things I want to use",
     illustration: "notebook",
-    body: "a searchable home for saved posts, a pixel-art game to play with friends, and tools around local language models.",
+    body: "study apps, applied ML experiments, and tools around local language models.",
   },
   {
     id: "learn",
@@ -48,7 +48,7 @@ export const siteConfig: PortfolioConfig = {
     titleTemplate: "%s | Yashank Kothari",
     shortTitle: "Yashank Kothari",
     description:
-      "Yashank Kothari is a data engineer in Mumbai building data systems, software, and the occasional game.",
+      "Yashank Kothari is a data engineer in Mumbai building data systems and applied ML tools.",
     keywords: [
       "Data Engineer",
       "Data Engineering",
@@ -77,14 +77,13 @@ export const siteConfig: PortfolioConfig = {
       height: 630,
       alt: "Yashank Kothari, data engineer in Mumbai",
     },
-    twitterCreator: "@yashankkothari",
     icon: "/favicon-32.png",
     appleIcon: "/apple-touch-icon.png",
     googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? "",
     manifest: {
       name: "Yashank Kothari — Data Engineer & Builder",
       short_name: "Yashank",
-      description: "Data systems, software, and the occasional game.",
+      description: "Data systems, applied ML, and the tools around them.",
       start_url: "/",
       display: "standalone",
       background_color: "#fafafa",

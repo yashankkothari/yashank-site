@@ -11,10 +11,10 @@ export const nowConfig = {
   metaTitle: "Now",
   description:
     "What I'm building, coding with, reading, listening to, and playing right now.",
-  updated: "2026-10-20",
+  updated: "2026-12-01",
   city: "Mumbai",
   intro:
-    "Lately: data pipelines at work, Savory and Pixonomy after work, and a lot of time with coding agents.",
+    "Lately: data pipelines at work, and a lot of time with coding agents after work.",
 };
 
 export type NowSection = {
@@ -35,16 +35,6 @@ export const nowSections: NowSection[] = [
     id: "building",
     title: "What I'm building",
     items: [
-      {
-        label: "Savory",
-        text: "a searchable library for X bookmarks, with folders, tags, notes, and on-device semantic search.",
-        href: "https://getsavory.xyz",
-      },
-      {
-        label: "Pixonomy",
-        text: "a pixel-art property game in Godot for 2 to 6 players. Online, over a LAN, or on one PC.",
-        href: "https://playpixopoly.com",
-      },
       {
         label: "phonetocam",
         text: "turning an Android phone into a low-latency webcam for Windows, in Rust.",

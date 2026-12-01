@@ -44,7 +44,6 @@ export interface SiteMetaConfig {
     height: number;
     alt: string;
   };
-  twitterCreator: string;
   icon: string;
   appleIcon: string;
   googleVerification: string;

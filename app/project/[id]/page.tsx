@@ -49,7 +49,6 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: project.title,
       description: project.description,
-      creator: siteConfig.meta.twitterCreator,
     },
   };
 }

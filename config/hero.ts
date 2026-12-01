@@ -7,7 +7,7 @@ export const heroConfig: HeroConfig = {
   waveEmoji: MdWavingHand,
   headline: "I build data pipelines in production.",
   description:
-    "My day job is reporting and reconciliation. On the side, I build Savory and Pixonomy.",
+    "Data engineer at ICICI Lombard, building the Oracle pipelines behind insurance reporting.",
 };
 
 export const heroContactLinks = [

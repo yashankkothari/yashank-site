@@ -72,7 +72,6 @@ export const metadata: Metadata = {
     title: siteConfig.meta.title,
     description: siteConfig.meta.description,
     images: [siteConfig.meta.ogImage.url],
-    creator: siteConfig.meta.twitterCreator,
   },
   icons: {
     icon: siteConfig.meta.icon,

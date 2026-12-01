@@ -10,18 +10,18 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Data systems, browser extensions, applied ML projects, and a pixel-art game.",
+    "Data systems, applied ML projects, and tools people actually use.",
   alternates: { canonical: `${siteConfig.meta.url}/portfolio` },
 };
 
 const groups = [
   {
-    label: "Current focus",
-    ids: ["savory", "pixopoly"],
+    label: "Featured",
+    ids: ["notesaid", "truehire"],
   },
   {
     label: "Tools and experiments",
-    ids: ["notesaid", "malnotware", "oncolytix", "truehire", "aadhaar-redesign"],
+    ids: ["malnotware", "oncolytix", "aadhaar-redesign"],
   },
 ];
 
