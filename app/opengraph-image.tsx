@@ -1,25 +1,37 @@
 /* eslint-disable @next/next/no-img-element -- ImageResponse renders embedded images directly. */
 import { openGraphConfig } from "@/config/opengraph";
+import { heroConfig } from "@/config/hero";
 import { siteConfig } from "@/config/site";
-import { Location01Icon } from "@hugeicons/core-free-icons";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { createElement } from "react";
 
 export const runtime = "nodejs";
-export const alt = `${siteConfig.personal.fullName}, ${openGraphConfig.locationLabel}, framed by a paper-cut flower garden`;
+export const alt = `${siteConfig.personal.fullName}, data engineer in ${openGraphConfig.locationLabel}, above a paper-cut flower garden`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const SERIF = "Geist Serif";
+const SERIF = "Instrument Serif";
 const SANS = "Geist";
+const MONO = "Geist Mono";
 const { colors, artwork } = openGraphConfig;
-const [font, locationFont, garden] = await Promise.all([
-  readFile(path.join(process.cwd(), "lib/fonts/GeistSerif-Regular.ttf")),
+const domain = new URL(siteConfig.meta.url).host;
+
+const [serif, sans, mono, garden, monogram] = await Promise.all([
+  readFile(path.join(process.cwd(), "lib/fonts/InstrumentSerif-Regular.ttf")),
   readFile(path.join(process.cwd(), "lib/fonts/Geist-Regular.ttf")),
+  readFile(path.join(process.cwd(), "lib/fonts/GeistMono-Regular.ttf")),
   readFile(path.join(process.cwd(), "public", artwork.src), "base64"),
+  readFile(path.join(process.cwd(), "public/images/profile-monogram.svg"), "utf8"),
 ]);
+
+// The monogram SVG paints with currentColor, which the rasterizer can't resolve.
+const monogramSrc = `data:image/svg+xml;base64,${Buffer.from(
+  monogram.replaceAll("currentColor", colors.primary),
+).toString("base64")}`;
+
+const gardenHeight = Math.round((size.width * artwork.height) / artwork.width);
+const FRAME = 64;
 
 export default function Image() {
   return new ImageResponse(
@@ -30,58 +42,107 @@ export default function Image() {
           position: "relative",
           width: "100%",
           height: "100%",
-          alignItems: "center",
-          justifyContent: "center",
           overflow: "hidden",
           backgroundColor: colors.background,
+          backgroundImage: `radial-gradient(${colors.border} 1.4px, transparent 1.4px)`,
+          backgroundSize: "22px 22px",
           color: colors.foreground,
-          fontFamily: SERIF,
+          fontFamily: SANS,
         }}
       >
-        <img
-          src={`data:image/png;base64,${garden}`}
-          alt=""
-          width={size.width}
-          height={Math.round(size.width * artwork.height / artwork.width)}
-          style={{ position: "absolute", left: 0, bottom: -210 }}
+        {/* The page column: cream panel between dashed rules, like the site. */}
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: FRAME,
+            right: FRAME,
+            backgroundColor: colors.background,
+            borderLeft: `2px dashed ${colors.border}`,
+            borderRight: `2px dashed ${colors.border}`,
+          }}
         />
         <div
           style={{
             display: "flex",
-            position: "relative",
-            flexDirection: "column",
-            alignItems: "center",
+            position: "absolute",
+            top: 78,
+            left: FRAME,
+            right: FRAME,
+            borderTop: `2px dashed ${colors.border}`,
+          }}
+        />
+
+        {/* Top labels */}
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 30,
+            left: FRAME + 32,
+            right: FRAME + 32,
+            justifyContent: "space-between",
+            fontFamily: MONO,
+            fontSize: 20,
+            letterSpacing: 1,
+            color: colors.mutedForeground,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              fontSize: 112,
-              fontWeight: 400,
-              lineHeight: 1.1,
-              letterSpacing: -2,
-            }}
-          >
-            {siteConfig.personal.fullName}
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              marginTop: 18,
-              color: colors.mutedForeground,
-              fontFamily: SANS,
-              fontSize: 24,
-              lineHeight: 1.2,
-            }}
-          >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              {Location01Icon.map(([tag, { key, ...attributes }]) =>
-                createElement(tag, { ...attributes, key }),
-              )}
-            </svg>
-            {openGraphConfig.locationLabel}
+          <span>{domain}</span>
+          <span>{openGraphConfig.locationLabel}</span>
+        </div>
+
+        <img
+          src={`data:image/png;base64,${garden}`}
+          alt=""
+          width={size.width}
+          height={gardenHeight}
+          style={{ position: "absolute", left: 0, top: 318 }}
+        />
+
+        {/* Name block */}
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            top: 120,
+            left: FRAME + 40,
+            right: FRAME + 40,
+            alignItems: "center",
+            gap: 28,
+          }}
+        >
+          <img src={monogramSrc} alt="" width={150} height={150} />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div
+              style={{
+                display: "flex",
+                fontFamily: SERIF,
+                fontSize: 118,
+                lineHeight: 1,
+                letterSpacing: -1.5,
+                color: colors.primary,
+              }}
+            >
+              {siteConfig.personal.fullName}
+            </div>
+            <div style={{ display: "flex", marginTop: 14, fontSize: 34, lineHeight: 1.2 }}>
+              {heroConfig.headline}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                marginTop: 14,
+                fontFamily: MONO,
+                fontSize: 19,
+                letterSpacing: 0.5,
+                color: colors.mutedForeground,
+              }}
+            >
+              {openGraphConfig.skills.join("  ·  ")}
+            </div>
           </div>
         </div>
       </div>
@@ -89,8 +150,9 @@ export default function Image() {
     {
       ...size,
       fonts: [
-        { name: SERIF, data: font, style: "normal", weight: 400 },
-        { name: SANS, data: locationFont, style: "normal", weight: 400 },
+        { name: SERIF, data: serif, style: "normal", weight: 400 },
+        { name: SANS, data: sans, style: "normal", weight: 400 },
+        { name: MONO, data: mono, style: "normal", weight: 400 },
       ],
     },
   );
