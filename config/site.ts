@@ -20,7 +20,7 @@ export const aboutItems: AboutItem[] = [
     id: "build",
     lead: "Outside work I build things I want to use",
     illustration: "notebook",
-    body: "study apps, applied ML experiments, and tools around local language models.",
+    body: "RAG systems, LLM tools, and the data pipelines that feed them.",
   },
   {
     id: "learn",

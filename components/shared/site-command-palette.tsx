@@ -44,7 +44,7 @@ export function SiteCommandPalette({
   const groups = useMemo<CommandPaletteGroup[]>(() => {
     const go = (href: string) => () => router.push(href);
 
-    const projectItems: CommandPaletteItem[] = projectsConfig.map((project) => ({
+    const projectItems: CommandPaletteItem[] = projectsConfig.filter((project) => project.enabled !== false).map((project) => ({
       id: `project-${project.id}`,
       label: project.title,
       icon: <FolderOpen className="size-4" />,

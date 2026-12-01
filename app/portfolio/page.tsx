@@ -16,12 +16,12 @@ export const metadata: Metadata = {
 
 const groups = [
   {
-    label: "Featured",
-    ids: ["notesaid", "truehire"],
+    label: "AI engineering",
+    ids: ["docrag", "truehire", "sqlgrader"],
   },
   {
-    label: "Tools and experiments",
-    ids: ["malnotware", "oncolytix", "aadhaar-redesign"],
+    label: "Also built",
+    ids: ["notesaid", "oncolytix"],
   },
 ];
 

@@ -4,22 +4,63 @@ export const projectsSectionConfig = {
   title: "Projects",
   liveButtonLabel: "Visit",
   liveTooltip: "Open project",
-  description: "Things I build to make the everyday more useful, or more fun.",
+  description: "Data and AI systems I have built, and one that real students use.",
   allProjectsLabel: "All projects",
-  featuredActions: { notesaid: "See how it grew", truehire: "See how it works" } as Record<string, string>,
+  featuredActions: { docrag: "See how it works", notesaid: "See how it grew", truehire: "See how it works" } as Record<string, string>,
   caseStudyLabel: "Case study",
   statusLabels: { building: "In development", new: "New", shipped: "Live" },
 };
 
 export const homeProjectsConfig = {
-  ids: ["notesaid", "truehire"],
+  ids: ["docrag", "notesaid"],
   previews: {
+    docrag: { src: "/img/projects/docrag-home.jpg", alt: "Document RAG pipeline: OCR, LayoutLMv3, hybrid FAISS retrieval, Gemini answer with citations" },
     notesaid: { src: "/img/projects/notesaid-home.jpg", alt: "NotesAid landing page with the Start Learning Now button" },
     truehire: { src: "/img/projects/truehire-home.jpg", alt: "TrueHire: résumé, LinkedIn and GitHub in, Gemini credibility score out" },
   } as Record<string, { src: string; alt: string }>,
 };
 
 export const projectsConfig: Project[] = [
+  {
+    id: "docrag",
+    title: "Document RAG — Ask your lecture notes",
+    description:
+      "A RAG system that reads scanned notes and PDFs, layout included, and answers questions with page citations.",
+    content:
+      "## Problem\nStudy material is mostly scanned PDFs and photographed notes. Plain text search loses the structure: which table a number came from, which figure a question is about, which page to go back to. Most RAG demos skip that by assuming clean text.\n\n## What I built\nI built it twice. The first version was a straight pipeline: OCR, chunk, embed, FAISS, and a small local model (Flan-T5 or Phi-3) behind a Gradio chat. It worked, but it couldn't tell a table from a paragraph. The second version is a service:\n- **Ingestion:** PDFs are split into pages, run through Tesseract for words and bounding boxes, then through **LayoutLMv3**, which labels tables, figures and headings.\n- **Layout-aware chunking:** chunks follow the document's structure instead of a fixed token window, and keep their page and position as metadata.\n- **Two indexes:** text embeddings (all-MiniLM-L6-v2, 384 dimensions) and layout features go into separate **FAISS** indexes, switching to IVF once there's enough data.\n- **Hybrid retrieval:** a query is classified first. Questions about a table or figure lean on the layout index. Results are merged with weights (text 0.6, layout 0.4), reranked, and cut to the top 5.\n- **Generation:** **Gemini 2.5 Flash** streams the answer back with citations to the page and element it came from.\n- **Serving:** a **FastAPI** backend with a SQLite store, and a Streamlit front end with a document viewer that draws LayoutLM's boxes over each page.\n\n## What I learned\nRetrieval quality mattered more than the model. Most bad answers came from the wrong chunk, not a weak LLM, which is why the second version spends its effort on chunking and on deciding which index to trust. The next step is a proper evaluation set, so retrieval changes are measured instead of eyeballed.",
+    image: "/img/projects/docrag-home.jpg",
+    imageAlt: "Pipeline diagram: OCR, LayoutLMv3, text and layout FAISS indexes, hybrid retrieval, Gemini answer with citations",
+    tags: ["RAG", "LayoutLMv3", "FAISS", "Gemini", "FastAPI", "Python"],
+    metrics: [
+      { icon: "chart", label: "Hybrid text + layout retrieval" },
+      { icon: "users", label: "Answers cite the page" },
+    ],
+    year: 2025,
+    status: "shipped",
+    category: "AI engineering",
+    order: 1,
+    enabled: true,
+  },
+  {
+    id: "sqlgrader",
+    title: "SQL Grader — LLM grading for SQL assignments",
+    description:
+      "Grades a class's SQL submissions against a solution key with partial credit, then writes the results as CSV reports.",
+    content:
+      "## Problem\nGrading SQL by hand is slow, and checking for an exact match is unfair: there are many correct ways to write the same query. Teaching assistants needed something that gives partial credit and explains why.\n\n## What I built\n- **Parsing:** student submissions arrive as messy text files (\"Q1)\", \"1)\", \"Question 1:\"). A parser lines each answer up with the right question in the solution key.\n- **Grading:** each answer goes to **Gemini** with the reference query and a rubric covering logic, syntax, and equivalent approaches. It returns a score and specific feedback as structured output.\n- **Rate limits:** calls are paced to stay inside the free tier, so a class of 4 students × 12 questions (48 calls) runs in about four minutes for nothing.\n- **Reports:** three CSVs: a question-by-question breakdown, a grade summary with class statistics, and per-student feedback.\n- **Runs in Colab,** so a TA only needs to upload files and click run.\n\n## What I learned\nAn LLM judge needs a strict output format and a rubric, or its scores drift between runs. Pinning both made the grades consistent enough to compare across students.",
+    image: "/img/projects/sqlgrader-home.jpg",
+    imageAlt: "Pipeline diagram: solution key and submissions, parse and align, Gemini grading, CSV reports",
+    tags: ["Python", "Gemini", "SQL", "LLM-as-judge", "Google Colab"],
+    metrics: [
+      { icon: "chart", label: "3 CSV reports per run" },
+      { icon: "users", label: "48 answers in ~4 min" },
+    ],
+    year: 2025,
+    status: "shipped",
+    category: "Data + AI",
+    order: 3,
+    enabled: true,
+  },
   {
     id: "notesaid",
     title: "NotesAid — Open-source study companion",
@@ -38,7 +79,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Open source",
-    order: 1,
+    order: 4,
     enabled: true,
   },
   {
@@ -59,8 +100,8 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Security",
-    order: 2,
-    enabled: true,
+    order: 6,
+    enabled: false,
   },
   {
     id: "oncolytix",
@@ -80,7 +121,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Applied ML",
-    order: 3,
+    order: 5,
     enabled: true,
   },
   {
@@ -101,7 +142,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Applied ML",
-    order: 4,
+    order: 2,
     enabled: true,
   },
   {
@@ -124,7 +165,7 @@ export const projectsConfig: Project[] = [
     year: 2025,
     status: "shipped",
     category: "Accessibility",
-    order: 5,
-    enabled: true,
+    order: 7,
+    enabled: false,
   },
 ];

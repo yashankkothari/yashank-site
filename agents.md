@@ -355,7 +355,7 @@ Deliberately **excluded**, leave these as authored:
   text and controls outside the distortion pass and retain 44px click targets.
 - Stack appears after Experience and keeps its technology logos in
   their original colors. On phones, Stack shows six featured tools and links
-  to Skills and tools on the Experience page. Home Projects shows only NotesAid and TrueHire as visual
+  to Skills and tools on the Experience page. Home Projects shows only Document RAG and NotesAid as visual
   preview cards; the full collection stays on `/portfolio`. The selection and
   previews are configured in `config/projects.ts`.
 - Now uses the book, vinyl sleeve, and game-disc treatments adapted from the
