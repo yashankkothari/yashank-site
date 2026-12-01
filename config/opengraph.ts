@@ -11,8 +11,17 @@ export const openGraphConfig = {
     mutedForeground: "#56607b",
     primary: "#174bff",
     border: "#d4dbef",
+    nodeBorder: "#b8c6f2",
+    panel: "#f6f8fd",
+    success: "#1f9d55",
   },
   skills: ["Airflow", "dbt", "Oracle PL/SQL", "Snowflake", "RAG"],
+  // The home image's pipeline graph: six task names and a run line.
+  pipeline: {
+    name: "dag: daily_reporting",
+    status: "6/6 tasks succeeded",
+    tasks: ["oracle_src", "extract_gcs", "dq_checks", "schema_diff", "dbt_build", "reconcile"],
+  },
   // PNG rendition of the footer garden, since the OG rasterizer omits WebP.
   artwork: {
     src: "/images/og/garden.png",
